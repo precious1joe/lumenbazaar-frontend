@@ -2,11 +2,13 @@ import { ExternalLink } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
-import type { Receipt, Resource, Seller } from "@/services/api/schemas";
+import type { Receipt, Resource, ResourceAvailabilityHistory, Seller } from "@/services/api/schemas";
 
 import { ResourceHealthPanel } from "./resource-health";
+import { ResourceAvailabilityChart } from "./resource-availability-chart";
 
 type ResourceDetailSummaryProps = {
+  availabilityHistory?: ResourceAvailabilityHistory;
   receipts: Receipt[];
   resource: Resource;
   seller?: Seller;
@@ -14,6 +16,7 @@ type ResourceDetailSummaryProps = {
 };
 
 export function ResourceDetailSummary({
+  availabilityHistory,
   receipts,
   resource,
   seller,
@@ -48,8 +51,9 @@ export function ResourceDetailSummary({
         <CardHeader>
           <h2 className="text-lg font-semibold text-slate-950">Availability and freshness</h2>
         </CardHeader>
-        <CardBody>
+        <CardBody className="space-y-6">
           <ResourceHealthPanel resource={resource} />
+          <ResourceAvailabilityChart availabilityHistory={availabilityHistory} />
         </CardBody>
       </Card>
 
